@@ -1,0 +1,7 @@
+{
+ "script": "legacy/Model-Implementations/Valerio-2021-Split-Biosphere-Model/Close-to-Final-Split-Biosphere-Model/Valerio-2021-Close-to-Final-Plots/Valerio-2021-Figure-10.py",
+ "seconds": 0.4,
+ "figures": [
+  "legacy-outputs/fig10__O2C.jpg"
+ ]
+}

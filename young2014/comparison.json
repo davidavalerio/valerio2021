@@ -1,0 +1,221 @@
+{
+ "years": 19999.71,
+ "worst_difference_permil": 3.8963861204166506e-06,
+ "values": {
+  "d18_O2_t": {
+   "fortran": 23.1569,
+   "port": 23.15689636195466,
+   "difference": -3.638045338760776e-06
+  },
+  "d17_O2_t": {
+   "fortran": 12.0774,
+   "port": 12.077397296352585,
+   "difference": -2.7036474161690194e-06
+  },
+  "D17_O2_t": {
+   "fortran": -0.149444,
+   "port": -0.14944398275947712,
+   "difference": 1.7240522870443087e-08
+  },
+  "d18_CO2_s": {
+   "fortran": 41.18218,
+   "port": 41.18218222608796,
+   "difference": 2.2260879575242143e-06
+  },
+  "d17_CO2_s": {
+   "fortran": 24.01074,
+   "port": 24.010739500302712,
+   "difference": -4.996972862159055e-07
+  },
+  "D17_CO2_s": {
+   "fortran": 2.266547,
+   "port": 2.2665472849282686,
+   "difference": 2.849282685346566e-07
+  },
+  "d18_CO2_t": {
+   "fortran": 40.36837,
+   "port": 40.368369831750734,
+   "difference": -1.6824926518665961e-07
+  },
+  "d17_CO2_t": {
+   "fortran": 21.72847,
+   "port": 21.728467910515267,
+   "difference": -2.089484734568714e-06
+  },
+  "D17_CO2_t": {
+   "fortran": 0.4139686,
+   "port": 0.41396863935088035,
+   "difference": 3.935088033202305e-08
+  },
+  "d18_O3_s": {
+   "fortran": 99.41301,
+   "port": 99.41300970003924,
+   "difference": -2.999607602305332e-07
+  },
+  "d17_O3_s": {
+   "fortran": 93.15707,
+   "port": 93.15707076539879,
+   "difference": 7.653987807998419e-07
+  },
+  "D17_O3_s": {
+   "fortran": 40.667,
+   "port": 40.667001643778065,
+   "difference": 1.6437780629985355e-06
+  },
+  "d18_O2_s": {
+   "fortran": 23.15637,
+   "port": 23.15636920688199,
+   "difference": -7.93118008601823e-07
+  },
+  "d17_O2_s": {
+   "fortran": 12.07593,
+   "port": 12.07593389638612,
+   "difference": 3.8963861204166506e-06
+  },
+  "D17_O2_s": {
+   "fortran": -0.1506291,
+   "port": -0.15062904484757134,
+   "difference": 5.5152428651839e-08
+  }
+ },
+ "equations_at_fortran_state": {
+  "years": 9.71,
+  "species": {
+   "O": {
+    "fortran": -3575927424298922.0,
+    "port": -3575927424323264.0,
+    "relative_difference": 6.807185133128553e-12
+   },
+   "X": {
+    "fortran": -1480557636807.5684,
+    "port": -1480557634688.3887,
+    "relative_difference": 1.431338865043749e-09
+   },
+   "O1D": {
+    "fortran": -2754063312330093.0,
+    "port": -2754063312330093.0,
+    "relative_difference": 0.0
+   },
+   "Q": {
+    "fortran": 12737949468254.16,
+    "port": 12737949490477.723,
+    "relative_difference": 1.7446734669982216e-09
+   },
+   "X1D": {
+    "fortran": -425058023303.3823,
+    "port": -425058023303.3823,
+    "relative_difference": 0.0
+   },
+   "Q1D": {
+    "fortran": 25214485467790.996,
+    "port": 25214485467790.996,
+    "relative_difference": 0.0
+   },
+   "O2s": {
+    "fortran": -4062855172537672.0,
+    "port": -4062855172513336.0,
+    "relative_difference": 5.9898763225664425e-12
+   },
+   "OXs": {
+    "fortran": 1249053310319.6387,
+    "port": 1249053308200.461,
+    "relative_difference": 1.696627131017084e-09
+   },
+   "OQs": {
+    "fortran": 95316039410008.34,
+    "port": 95316039387784.78,
+    "relative_difference": 2.3315658767989565e-10
+   },
+   "CO2s": {
+    "fortran": -379653727988312.0,
+    "port": -379653727988312.0,
+    "relative_difference": 0.0
+   },
+   "COXs": {
+    "fortran": -1275155481268.2512,
+    "port": -1275155481268.2512,
+    "relative_difference": 0.0
+   },
+   "COQs": {
+    "fortran": -2856486861371.285,
+    "port": -2856486861371.285,
+    "relative_difference": 0.0
+   },
+   "O3": {
+    "fortran": 6354653483849500.0,
+    "port": 6354653483849500.0,
+    "relative_difference": 0.0
+   },
+   "OOX": {
+    "fortran": 8855775389010.8,
+    "port": 8855775389010.8,
+    "relative_difference": 0.0
+   },
+   "OOQ": {
+    "fortran": -69457323701476.58,
+    "port": -69457323701476.58,
+    "relative_difference": 0.0
+   },
+   "O2t": {
+    "fortran": 1.32741673536188e+16,
+    "port": 1.32741673536188e+16,
+    "relative_difference": 0.0
+   },
+   "OQt": {
+    "fortran": 12917259399092.062,
+    "port": 12917259399092.062,
+    "relative_difference": 0.0
+   },
+   "OXt": {
+    "fortran": 5504618044643.004,
+    "port": 5504618044643.004,
+    "relative_difference": 0.0
+   },
+   "CO2t": {
+    "fortran": 377881828043170.0,
+    "port": 377881828043170.0,
+    "relative_difference": 0.0
+   },
+   "COQt": {
+    "fortran": 1347960901010.8633,
+    "port": 1347960901010.8594,
+    "relative_difference": 2.8978956266985367e-15
+   },
+   "COXt": {
+    "fortran": 4555581386771.588,
+    "port": 4555581386771.589,
+    "relative_difference": 2.1436616253541726e-16
+   },
+   "O2b": {
+    "fortran": 0.0,
+    "port": 0.0,
+    "relative_difference": 0.0
+   },
+   "OQb": {
+    "fortran": 0.0,
+    "port": 0.0,
+    "relative_difference": 0.0
+   },
+   "OXb": {
+    "fortran": 0.0,
+    "port": 0.0,
+    "relative_difference": 0.0
+   },
+   "O2g": {
+    "fortran": 156820369372663.53,
+    "port": 156820369372663.53,
+    "relative_difference": 0.0
+   },
+   "OQg": {
+    "fortran": 781157621677.204,
+    "port": 781157621677.204,
+    "relative_difference": 0.0
+   },
+   "OXg": {
+    "fortran": 138692953236.87897,
+    "port": 138692953236.87897,
+    "relative_difference": 0.0
+   }
+  }
+ }
+}

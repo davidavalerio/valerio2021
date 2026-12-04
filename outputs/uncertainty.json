@@ -1,0 +1,387 @@
+{
+ "f": [
+  0.0,
+  0.095,
+  0.19,
+  0.285,
+  0.38,
+  0.475,
+  0.57,
+  0.665,
+  0.76,
+  0.855,
+  0.95
+ ],
+ "n": 16,
+ "variants": {
+  "pinned": {
+   "summary": {
+    "RU": {
+     "none needed": 0.0,
+     "reached": 0.0625,
+     "not reached": 0.9375,
+     "f_reached_percentiles_5_50_95": [
+      0.6144378396250327,
+      0.6144378396250327,
+      0.6144378396250327
+     ]
+    },
+    "HU": {
+     "none needed": 0.0,
+     "reached": 0.0,
+     "not reached": 1.0
+    },
+    "both_reached_within_0.10": 0.0
+   },
+   "draws": [
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.6144378396250327
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    },
+    {
+     "RU": {
+      "class": "not reached",
+      "f": null
+     },
+     "HU": {
+      "class": "not reached",
+      "f": null
+     }
+    }
+   ]
+  },
+  "literal": {
+   "summary": {
+    "RU": {
+     "none needed": 0.0,
+     "reached": 1.0,
+     "not reached": 0.0,
+     "f_reached_percentiles_5_50_95": [
+      0.5334312127867935,
+      0.8384626034336682,
+      0.8723295719427163
+     ]
+    },
+    "HU": {
+     "none needed": 0.0,
+     "reached": 1.0,
+     "not reached": 0.0,
+     "f_reached_percentiles_5_50_95": [
+      0.7759179291270116,
+      0.8747619122046931,
+      0.9101100455114617
+     ]
+    },
+    "both_reached_within_0.10": 0.75
+   },
+   "draws": [
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8495095960504078
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8771627541529278
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8651083029295841
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.904374948633045
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.5393828113710992
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.859437192310778
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8707589549676131
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.9257726821206119
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.7637185672531469
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8195617880151049
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8396067179827605
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8669096020015907
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8613561444550147
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8925363378299556
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8600008515233594
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.9047640674203021
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.7537691139642783
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8412726929048858
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8729965984852307
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.904889166641745
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8721072297618782
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8980947955324694
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.8373184888845759
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8723610702564585
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.7252083174946805
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.800130616973068
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.6674986647143775
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8574807460025374
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.5155764170338764
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.7032798655888425
+     }
+    },
+    {
+     "RU": {
+      "class": "reached",
+      "f": 0.6591577557362539
+     },
+     "HU": {
+      "class": "reached",
+      "f": 0.8996161902761302
+     }
+    }
+   ]
+  }
+ }
+}
