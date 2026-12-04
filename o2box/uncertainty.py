@@ -162,7 +162,31 @@ def main(n=200, inputs="thesis", seed=2021):
             out["variants"][variant] = {"summary": summary, "draws": res}
             print(variant, json.dumps(summary, indent=1), flush=True)
     (ROOT / "outputs").mkdir(exist_ok=True)
-    (ROOT / "outputs" / f"uncertainty-{inputs}.json").write_text(json.dumps(out, indent=1, default=str))
+    write(out, ROOT / "outputs" / f"uncertainty-{inputs}.json")
+
+
+def _round(x):
+    if isinstance(x, float):
+        return round(x, 5)
+    if isinstance(x, dict):
+        return {k: _round(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_round(v) for v in x]
+    return x
+
+
+def write(out, path):
+    """Summaries indented; each draw on one line, values to 0.00001."""
+    out = _round(out)
+    lines = ["{", f' "f": {json.dumps(out["f"])},', f' "n": {out["n"]},',
+             f' "inputs": {json.dumps(out["inputs"])},', ' "variants": {']
+    vs = list(out["variants"].items())
+    for i, (name, v) in enumerate(vs):
+        draws = ",\n".join("    " + json.dumps(d, default=str) for d in v["draws"])
+        lines.append(f'  {json.dumps(name)}: {{"summary": {json.dumps(v["summary"])}, "draws": [\n{draws}\n  ]}}'
+                     + ("," if i < len(vs) - 1 else ""))
+    lines += [" }", "}"]
+    path.write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
