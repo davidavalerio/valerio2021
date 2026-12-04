@@ -3,6 +3,9 @@
 The legacy scripts ask odeint for a row every 0.1 year over 1,000,000 years
 (about 2 GB per solve). Here the same solve reports only the years in
 OUTPUT_TIMES; the solver, tolerances, equations and parameters are untouched.
+It is for the steady-state scripts (the base model and Figures 6-10); scripts
+that report a transient history, such as the anthropogenic-CO2 and halved-NPP
+runs, need their own output times and are not run this way.
 Excel export is skipped and figures are saved into legacy-outputs/.
 
 The scripts date from 2019-2021 and need the pandas 1.x behaviour of that era,

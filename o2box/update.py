@@ -31,7 +31,6 @@ ALPHA_T_BULK = 1 / 1.01695   # thesis: terrestrial uptake, net of leaf-water/air
 ALPHA_M_BULK = 1 / 1.025     # thesis: marine uptake, surface and deep ocean (Luz et al. 2014)
 ISOPHOTO = 1.003389          # thesis: marine photosynthetic O2 enrichment
 THETA_PHOTO = 0.525          # thesis script (defined, unused in 2021)
-GOP_MODEL = 0.001653 * 1.83e19   # mol O2/yr implied by the thesis's k21 and biosphere pool
 
 
 @dataclass(frozen=True)
@@ -51,9 +50,9 @@ class Inputs:
         "AOX": 27.0,     # literal variant only
     })
     aox_over_cox_eps: float = 27.0 / 19.0   # kept when dark respiration is scaled
-    budget: BudgetInputs = BudgetInputs()
-    f_doc: float = 0.0          # DOC photo-oxidation as a share of marine uptake
+    budget: BudgetInputs = BudgetInputs()   # DOC photo-oxidation share is budget.f_doc
     d18_target: float = 23.761  # Wostbrock et al. 2020 (thesis target)
+    flux_target: float = 4.01e15  # stratosphere-to-troposphere D17 flux of CO2 (thesis Table 3)
     dark_eps: str = "pinned"    # "pinned" or "literal"
 
 
@@ -95,16 +94,12 @@ def _box(fluxes: dict, frame: str, inp: Inputs, bulk_alpha: float) -> tuple:
 def corrected_params(f_mrm: float, frame: str, chem: Params, inp: Inputs = Inputs(),
                      isoevap: float = 1.0044) -> Params:
     fl = budget(f_mrm, inp.budget, "of_total")
-    marine = dict(fl["marine"])
-    if inp.f_doc > 0:  # DOC photo-oxidation, as an added marine sink
-        add = inp.f_doc / (1 - inp.f_doc) * sum(marine.values())
-        marine["DOC"] = add
-    gop_t, gop_m = sum(fl["terrestrial"].values()), sum(marine.values())
-    gop = gop_t + gop_m
+    marine = fl["marine"]
+    gop_t, gop = fl["gop_t"], fl["gop"]
     return replace(
         chem,
         ft=gop_t / gop,
-        gppx=gop / GOP_MODEL,
+        gppx=gop / (chem.k21 * chem.o2_b0),  # the model's production at gppx = 1
         uptake_t=_box(fl["terrestrial"], frame, inp, ALPHA_T_BULK),
         uptake_m=_box(marine, frame, inp, ALPHA_M_BULK),
         source_t=Source(isoevap, chem.theta_evap),
@@ -113,16 +108,43 @@ def corrected_params(f_mrm: float, frame: str, chem: Params, inp: Inputs = Input
     )
 
 
-def run_corrected(f_mrm: float, frame: str, chem: Params, inp: Inputs = Inputs()) -> dict:
-    """Run with the leaf-water enrichment retuned so d18O of tropospheric O2 hits
-    the target (d18 is linear in ln(leaf-water enrichment), so two runs suffice;
-    a third confirms)."""
-    def d18(iso):
-        return run(corrected_params(f_mrm, frame, chem, inp, iso))["d18_O2t"]
-    a, b = 1.0044, 1.0064
-    da, db = d18(a), d18(b)
-    la = np.log(a) + (inp.d18_target - da) * (np.log(b) - np.log(a)) / (db - da)
-    iso = float(np.exp(la))
-    out = run(corrected_params(f_mrm, frame, chem, inp, iso))
-    out["leaf_water_permil"] = 1000 * (iso - 1)
+class CalibrationError(RuntimeError):
+    """No leaf-water enrichment and transport factor meet both targets."""
+
+
+def _secant(fn, x0, x1, target, tol, maxit=12):
+    """Solve fn(x) = target by the secant method; returns (x, result)."""
+    r0, r1 = fn(x0), fn(x1)
+    for _ in range(maxit):
+        g0, g1 = r0[0] - target, r1[0] - target
+        if abs(g1) <= tol:
+            return x1, r1[1]
+        if g1 == g0:
+            break
+        x0, x1, r0 = x1, x1 - g1 * (x1 - x0) / (g1 - g0), r1
+        if not np.isfinite(x1) or x1 <= 0:
+            break
+        r1 = fn(x1)
+    raise CalibrationError(f"no solution near {x1}")
+
+
+def run_corrected(f_mrm: float, frame: str, chem: Params, inp: Inputs = Inputs(),
+                  flux_target: float | None = None) -> dict:
+    """Run with two calibrations held at every point: the leaf-water enrichment
+    set so d18O of tropospheric O2 equals its measured value, and the transport
+    factor set so the stratosphere-to-troposphere D17 flux of CO2 equals its
+    estimate (both move as the biosphere changes). Raises CalibrationError when
+    the two cannot be met together."""
+    flux = inp.flux_target if flux_target is None else flux_target
+
+    def at_tnf(tnf):
+        def d18(ln_iso):
+            out = run(corrected_params(f_mrm, frame, replace(chem, tnf=tnf), inp, float(np.exp(ln_iso))))
+            return out["d18_O2t"], out
+        ln_iso, out = _secant(d18, np.log(1.0044), np.log(1.0064), inp.d18_target, 0.002)
+        out["leaf_water_permil"] = 1000 * (np.exp(ln_iso) - 1)
+        out["tnf"] = tnf
+        return out["xJ"] / flux, out
+
+    _, out = _secant(at_tnf, chem.tnf, chem.tnf * 1.1, 1.0, 0.001)
     return out

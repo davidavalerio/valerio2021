@@ -39,15 +39,20 @@ def check(item):
     q = item["quantity"]
     if q == "fig9_D17_at_printed_theta":
         pts = DIGI["fig9"]["RU"] + DIGI["fig9"]["HU"]
+        assert len(pts) == 12
         got = [run(thesis.params(p["theta"]))["D17_O2t"] for p in pts]
         return max(abs(g - p["D17"]) for g, p in zip(got, pts))
     if q in ("fig9_theta_RU", "fig9_theta_HU"):
         fr = q[-2:]
         f9 = figure9_as_printed()
         printed = [p["theta"] for p in DIGI["fig9"][fr]]
+        assert len(printed) == len(f9[fr]["theta"]) == 6
+        if fr == "HU":  # the recorded conflict: a constant offset of about 0.00024
+            diffs = [a - b for a, b in zip(f9[fr]["theta"], printed)]
+            assert all(0.00015 < x < 0.0003 for x in diffs), diffs
         return max(abs(a - b) for a, b in zip(f9[fr]["theta"], printed))
     if q == "fig9_crossings":
-        f = np.linspace(0, 0.9, 91)
+        f = np.linspace(0, 0.9, 181)
         r = thesis.figure9(f)
         ru = thesis.crossing(f, r["RU"]["D17"], -0.441)
         hu = thesis.crossing(f, r["HU"]["D17"], -0.507)

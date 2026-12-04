@@ -3,7 +3,7 @@
 Each function returns the model output behind one table or figure of the thesis,
 with the inputs that reproduce what was printed. Where the printed numbers came
 from different inputs than the thesis text states, both are kept and
-REPRODUCTION.md says which matched.
+reference/thesis.json says which matched.
 """
 from __future__ import annotations
 

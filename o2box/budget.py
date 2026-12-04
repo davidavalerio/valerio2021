@@ -24,7 +24,7 @@ class BudgetInputs:
     gamma_star: float = 34.0      # CO2 compensation point, ppm
     fc_m: float = 4.04e15         # marine 14C production, mol C/yr
     c14_gop: float = 0.37         # 14C production / gross O2 production
-    pr_marine: float = 0.0        # photorespiration share of marine uptake (thesis: none)
+    f_doc: float = 0.0            # DOC photo-oxidation share of marine uptake, displacing dark respiration
 
 
 def budget(f_mrm: float, b: BudgetInputs = BudgetInputs(), definition: str = "of_total") -> dict:
@@ -50,14 +50,14 @@ def budget(f_mrm: float, b: BudgetInputs = BudgetInputs(), definition: str = "of
     else:
         raise ValueError(definition)
     gop_m = base_m + mrm
-    pr_m = b.pr_marine * base_m
+    doc = b.f_doc * gop_m  # uptake equals production at steady state
     dark_t = gop_t - pr - mrt
-    dark_m = base_m - pr_m
+    dark_m = base_m - doc
     cox_t, aox_t = dark_t * (1 - b.aox_share), dark_t * b.aox_share
     cox_m, aox_m = dark_m * (1 - b.aox_share), dark_m * b.aox_share
     return {
         "terrestrial": {"COX": cox_t, "AOX": aox_t, "PR": pr, "MRt": mrt},
-        "marine": {"COX": cox_m, "AOX": aox_m, "PR": pr_m, "MRm": mrm},
+        "marine": {"COX": cox_m, "AOX": aox_m, "MRm": mrm, "DOC": doc},
         "gop_t": gop_t, "gop_m": gop_m, "gop": gop_t + gop_m,
     }
 

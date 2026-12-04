@@ -6,7 +6,7 @@ The model is a four-box chemical reaction network (stratosphere, troposphere, te
 
 ## Reproduction
 
-The thesis's final scripts were never pushed. The near-final scripts (in `legacy/`, untouched) turn out to be the final model with two inputs changed: leaf-water enrichment of 4.4 ‰ (as the thesis text states) instead of 5 ‰, and a global uptake θ of 0.5189. With those, the rebuilt model (`o2box/`) reproduces Table 3, Figure 7 (to 0.0003 ‰ at every marked point) and Figure 9 (all twelve points, to 0.0003 ‰ at the printed θ). Some numbers in the Results text come from the near-final 5 ‰ calibration instead. Figure 9's θ values follow from the flux budget only if marine production is ¹⁴C production × 1.07 rather than ¹⁴C production ÷ 0.37 as the text says. `reference/thesis.json` lists every printed number, how it was matched, and the conflicts that no single set of inputs resolves (the printed δ′¹⁷O of tropospheric O₂, three of Figure 8's end points, a constant 0.00024 θ offset in Figure 9's Hebrew points, and the Rice crossing at 52 % rather than within 40–50 %).
+The thesis's final scripts were never pushed. The near-final scripts (in `legacy/`, untouched) turn out to be the final model with two inputs changed: leaf-water enrichment of 4.4 ‰ (as the thesis text states) instead of 5 ‰, and a global uptake θ of 0.5189. With those, the rebuilt model (`o2box/`) reproduces Table 3, Figure 7 (to 0.0003 ‰ at every marked point) and Figure 9 (all twelve points, to 0.0003 ‰ at the printed θ). Some numbers in the Results text come from the near-final 5 ‰ calibration instead. Figure 9's θ values follow from the flux budget only if marine production is ¹⁴C production × 1.07 rather than ¹⁴C production ÷ 0.37 as the text says. `reference/thesis.json` lists every printed number, how it was matched, and the conflicts that no single set of inputs resolves (the printed δ′¹⁷O of tropospheric O₂, three of Figure 8's end points, a constant 0.00024 θ offset in Figure 9's Hebrew points, and Figure 9's printed points, which meet Hebrew air at 45 % and do not reach Rice air by 50 %, where the rebuilt model puts the Rice crossing at 52 %).
 
 The rebuilt model gives the near-final script's output to 10⁻⁸ ‰. Its stratospheric equations give the same derivatives as Young et al.'s Fortran to 2 × 10⁻⁹ (relative), and the repo's earlier Python port of that Fortran, once one transcription error is fixed (K9 entered as 1000 for 10,000 per year), matches a 20,000-year Fortran run to 0.00005 ‰ (`young2014/compare.py`; the Fortran itself is not redistributed here).
 
@@ -22,13 +22,14 @@ Where each laboratory frame's model meets its own air value, as a share of marin
 
 | Version | Rice Frame | Hebrew Frame |
 |---|---:|---:|
-| Thesis as printed | 52 % | 48 % |
+| Figure 9's printed points | not reached by 50 % | 45 % |
+| Rebuilt with Figure 9's inputs | 52 % | 48 % |
 | Marine production as the text states | 37 % | 35 % |
 | Chemistry corrected, tuned to the stratospheric Δ′¹⁷O flux | 34 % | 30 % |
-| Biosphere corrected, dark-respiration ¹⁸ε from the literature | 82 % | 90 % |
-| Biosphere corrected, bulk ¹⁸ε held to the thesis's values | never | never |
+| Biosphere corrected, dark-respiration ¹⁸ε from the literature | 79 % | 89 % |
+| Biosphere corrected, bulk ¹⁸ε held to the thesis's values | not reached; no calibration past about 70 % | same |
 
-Over 200 draws of every uncertain input, with inputs updated from the literature since 2021 (Ar-free respiration θ 0.5196, Ar-free air −0.432 ± 0.010 ‰, Hebrew air between −0.453 and −0.507 ‰, DOC photo-oxidation up to 3 % of marine uptake), the 5th–50th–95th percentiles are 19–32–48 % (Rice) and 9–25–43 % (Hebrew) in the 2021 formulation, and 47–77–87 % and 45–85–90 % in the corrected one, where meeting air also needs leaf water enriched about 11 ‰ (the thesis used 4.4 ‰). Flavodiiron-bearing phytoplankton, at the highest flux fractions measured in culture, could supply roughly 6–27 %. With the measured ¹⁸ε of Mehler-like uptake (9.6 ‰) and its O₂ counted in gross production, the term cannot close the budget; the 0.07–0.09 ‰ gap between model and Ar-free air that the thesis identified remains.
+Over 200 draws of every uncertain input, with inputs updated from the literature since 2021 (Ar-free respiration θ 0.5196, Ar-free air −0.432 ± 0.010 ‰, Hebrew air between −0.453 and −0.507 ‰, DOC photo-oxidation up to 3 % of marine uptake), the 5th–50th–95th percentiles are 22–34–48 % (Rice) and 9–24–42 % (Hebrew) in the 2021 formulation, and 50–77–89 % and 49–84–92 % in the corrected one, where meeting air also needs leaf water enriched 26 ‰ and 40 ‰ at the median (the thesis used 4.4 ‰). Holding each box's bulk ¹⁸ε, air is not reached in 199 of 200 Rice draws and 95 % of Hebrew draws. Flavodiiron-bearing phytoplankton, at the highest flux fractions measured in culture, could supply roughly 6–27 %. With the measured ¹⁸ε of Mehler-like uptake (9.6 ‰) and its O₂ counted in gross production, the term cannot close the budget; the 0.07–0.09 ‰ gap between model and Ar-free air that the thesis identified remains.
 
 ## Running
 
@@ -36,7 +37,7 @@ Over 200 draws of every uncertain input, with inputs updated from the literature
 uv sync
 uv run pytest                              # reproduction tests, about 30 s
 uv run python -m o2box.steps               # change-by-change comparison
-uv run python -m o2box.uncertainty 200 updated   # uncertainty sweep, about 30 min on 8 cores
+uv run python -m o2box.uncertainty 200 updated   # uncertainty sweep, about 45 min on 8 cores
 uv run python -m o2box.figures
 ```
 

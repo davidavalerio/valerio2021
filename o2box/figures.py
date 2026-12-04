@@ -131,7 +131,7 @@ def fig10():
 def steps():
     d = json.loads((OUT / "steps.json").read_text())
     f = np.array(d["f"])
-    keep = [("printed", "-", "As Printed"), ("chem_flux", "--", "Budget as Stated, Chemistry Corrected"),
+    keep = [("printed", "-", "Thesis (Figure 9's Inputs)"), ("chem_flux", "--", "Budget as Stated, Chemistry Corrected"),
             ("bio_flux_literal", ":", "Plus Pathway-Specific Isotope Effects")]
     fig, axes = plt.subplots(1, 2, figsize=(9, 4.2), sharey=True)
     for ax, fr in zip(axes, ("RU", "HU")):
@@ -139,7 +139,7 @@ def steps():
             s = next(s for s in d["steps"] if s["id"] == sid)
             ax.plot(f * 100, s[fr], color=COL[fr], ls=ls, label=lab)
         ax.axhline(AIR[fr], color=INK2, lw=1.2)
-        ax.annotate("Air", (100, AIR[fr]), xytext=(-4, 4), textcoords="offset points",
+        ax.annotate("Air", (95, AIR[fr]), xytext=(-4, 4), textcoords="offset points",
                     ha="right", fontsize=8, color=INK2)
         ax.set(xlabel="Mehler-Like Uptake, % of Marine Gross O$_2$ Production", xlim=(0, 95),
                ylim=(-0.8, -0.3))
