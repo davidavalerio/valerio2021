@@ -16,8 +16,10 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 
+import sys
+
 import numpy as np
-from scipy.integrate import odeint
+from scipy.integrate import odeint, solve_ivp
 
 SPECIES = ["Os", "Xs", "O1Ds", "Qs", "X1Ds", "Q1Ds", "O2s", "OXs", "OQs",
            "CO2s", "COXs", "COQs", "O3s", "OOXs", "OOQs", "O2t", "OQt", "OXt",
@@ -290,7 +292,21 @@ class Model:
         """Integrate from the legacy initial state (an atmosphere with no O2)."""
         y0 = self.initial_state() if y0 is None else y0
         times = np.array([0.0, t_end]) if times is None else np.asarray(times)
-        return odeint(self.rhs, y0, times, mxstep=1000000)
+        y, info = odeint(self.rhs, y0, times, mxstep=1000000, full_output=True)
+        if info["message"] == "Integration successful.":
+            return y
+        # The solver gave up on a step somewhere (it happens for a handful of
+        # parameter sets). Rerun with tighter tolerances, then with a different
+        # stiff method, and refuse to return an answer neither gets cleanly.
+        print(f"integration retried: {info['message']}", file=sys.stderr)
+        y, info = odeint(self.rhs, y0, times, mxstep=1000000, full_output=True, rtol=1e-10, atol=1e-6)
+        if info["message"] == "Integration successful.":
+            return y
+        sol = solve_ivp(lambda t, v: self.rhs(v, t), (times[0], times[-1]), y0, method="BDF",
+                        t_eval=times, rtol=1e-8, atol=1e-6)
+        if sol.success:
+            return sol.y.T
+        raise RuntimeError(f"integration failed: {info['message']} / {sol.message}")
 
 
 

@@ -7,7 +7,8 @@ value. A draw is classed as "none needed" when the model already lies at or belo
 air with f = 0, "reached" when air is met at some f up to the grid's end, and
 "not reached" otherwise.
 
-Usage: uv run python -m o2box.uncertainty [draws]   (writes outputs/uncertainty.json)
+Usage: uv run python -m o2box.uncertainty [draws] [thesis|updated]
+(writes outputs/uncertainty-<inputs>.json)
 """
 from __future__ import annotations
 
@@ -40,6 +41,30 @@ CENTRAL = {
 }
 
 
+# Updated from the literature review (outputs/update_inputs.md has the sources):
+# Rice-frame respiration theta is the mean of the three Ar-free measurements of
+# marine and lake respiration (Ash et al. 2020; Sutherland et al. 2022, two
+# strains); Rice-frame air is the Ar-free consensus (Fischer et al. 2021); the
+# Hebrew air value spans that laboratory's own two measurements (2005 and 2011,
+# on the common scale of Sharp and Wostbrock 2021); DOC photo-oxidation enters
+# with the terrestrial-DOC slope and effect (Sutherland et al. 2022) at up to 3 %
+# of marine uptake, the photochemical capacity estimate (Andrews et al. 2000).
+UPDATED = dict(CENTRAL)
+UPDATED["theta"] = {fr: dict(v) for fr, v in CENTRAL["theta"].items()}
+UPDATED["theta"]["RU"]["COX"] = 0.5196
+UPDATED["theta"]["RU"]["DOC"] = UPDATED["theta"]["HU"]["DOC"] = 0.4993
+UPDATED["theta_sd"] = dict(CENTRAL["theta_sd"], DOC=0.0026)
+UPDATED["eps"] = dict(CENTRAL["eps"], DOC=9.0)
+UPDATED["eps_sd"] = dict(CENTRAL["eps_sd"], DOC=1.0)
+UPDATED["air"] = {"RU": (-0.432, 0.010), "HU": ("uniform", -0.507, -0.453)}
+UPDATED["f_doc"] = (0.0, 0.03)
+INPUT_SETS = {"thesis": CENTRAL, "updated": UPDATED}
+
+
+def _air(rng, spec):
+    return rng.uniform(spec[1], spec[2]) if spec[0] == "uniform" else rng.normal(*spec)
+
+
 def draw(rng, c=CENTRAL):
     th = {fr: {k: v + rng.normal(0, c["theta_sd"][k]) for k, v in c["theta"][fr].items()}
           for fr in ("RU", "HU")}
@@ -50,7 +75,7 @@ def draw(rng, c=CENTRAL):
     b = BudgetInputs(f_mrt=rng.uniform(*c["f_mrt"]), aox_share=rng.uniform(*c["aox_share"]),
                      c14_gop=rng.uniform(*c["c14_gop"]))
     return {"theta": th, "eps": eps, "budget": b,
-            "air": {fr: rng.normal(*c["air"][fr]) for fr in ("RU", "HU")},
+            "air": {fr: _air(rng, c["air"][fr]) for fr in ("RU", "HU")},
             "flux": rng.uniform(*c["flux"]), "f_doc": rng.uniform(*c["f_doc"])}
 
 
@@ -77,7 +102,7 @@ def classify(ys, air):
     return ("reached", x) if x is not None else ("not reached", None)
 
 
-def main(n=200, seed=2021):
+def main(n=200, inputs="thesis", seed=2021):
     base = thesis.params(thesis.THETA_TABLE3)
     chems = []
     for fl in FLUXES:
@@ -89,8 +114,8 @@ def main(n=200, seed=2021):
             ch = replace(ch, tnf=tnf)
         chems.append(ch)
     rng = np.random.default_rng(seed)
-    draws = [draw(rng) for _ in range(n)]
-    out = {"f": F.tolist(), "n": n, "variants": {}}
+    draws = [draw(rng, INPUT_SETS[inputs]) for _ in range(n)]
+    out = {"f": F.tolist(), "n": n, "inputs": inputs, "variants": {}}
     with ProcessPoolExecutor() as ex:
         for dark in ("2021", "pinned", "literal"):
             jobs = [(d, fr, dark, chems) for d in draws for fr in ("RU", "HU")]
@@ -115,8 +140,8 @@ def main(n=200, seed=2021):
             out["variants"][dark] = {"summary": summary, "draws": res}
             print(dark, json.dumps(summary, indent=1))
     (ROOT / "outputs").mkdir(exist_ok=True)
-    (ROOT / "outputs" / "uncertainty.json").write_text(json.dumps(out, indent=1, default=str))
+    (ROOT / "outputs" / f"uncertainty-{inputs}.json").write_text(json.dumps(out, indent=1, default=str))
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 200)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 200, sys.argv[2] if len(sys.argv) > 2 else "thesis")
