@@ -1,0 +1,12 @@
+The global marine O2 flux of the Mehler reaction assuming it takes up 30 percent of gross production is 4679536679536680.0.
+
+The global marine O2 flux of the Mehler reaction assuming it takes up 40 percent of gross production is 7279279279279278.0.
+
+The global marine O2 flux of the Mehler reaction assuming it takes up 50 percent of gross production is 1.0918918918918918e+16.
+{
+ "script": "legacy/Model-Implementations/Valerio-2021-Split-Biosphere-Model/Close-to-Final-Split-Biosphere-Model/Valerio-2021-Close-to-Final-Plots/Valerio-2021-Figure-9.py",
+ "seconds": 1.7,
+ "figures": [
+  "legacy-outputs/fig9__D17O2vtGA.jpg"
+ ]
+}

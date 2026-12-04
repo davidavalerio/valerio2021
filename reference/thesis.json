@@ -1,0 +1,418 @@
+{
+ "about": "Every number the thesis reports about its model, with where it is printed, how it was checked and the tolerance it must meet. 'tuned' marks the four values the thesis calibrated the model to (so matching them is not evidence); everything else is a check. 'expect' is match or conflict: a conflict is a printed value that no single set of inputs reproduces together with the others, recorded rather than forced. Table and text tolerances are half a unit in the last printed digit; values read off figures (reference/digitized.json) carry the reading accuracy of the image. Runs are defined in tests/test_reproduction.py.",
+ "parameters": {
+  "leaf_water_enrichment_permil": {
+   "text": 4.4,
+   "text_also": "1.0045 (section 3.3)",
+   "near_final_script": 5.0,
+   "reproduces_print": 4.4
+  },
+  "global_theta_RU": {
+   "text": 0.5182,
+   "fig6_script": 0.5189,
+   "reproduces_table3": 0.5189
+  },
+  "global_theta_HU": {
+   "text": 0.5142
+  },
+  "alpha_MIF": {
+   "text": 1.065,
+   "tuned_to": "D17 of stratospheric O3"
+  },
+  "transport_normalization_factor": {
+   "text": 0.027,
+   "tuned_to": "D17 of stratospheric CO2"
+  },
+  "photosynthesis_rate_constant_per_yr": {
+   "text": 0.00165,
+   "script": 0.001653,
+   "tuned_to": "O2 mole fraction"
+  },
+  "marine_production_mol_O2_per_yr": {
+   "text": "4.04e15 / 0.37 = 1.09e16",
+   "reproduces_fig9": "4.04e15 x 1.07 = 4.32e15"
+  },
+  "mehler_like_fraction_definition": {
+   "text": "additional O2 equal to 0-50 % of total marine GOP",
+   "script_and_fig9": "fraction f of total marine GOP (adds f/(1-f) of base)",
+   "fig10": "adds 45 % of base GOP (factor 1.45)"
+  }
+ },
+ "items": [
+  {
+   "id": "T3-d17-O2t",
+   "where": "Table 3; section 4.1",
+   "quantity": "d17_O2t",
+   "printed": 12.155,
+   "tol": 0.0005,
+   "run": "final",
+   "expect": "conflict",
+   "note": "With the printed d18 (23.687) and D17 (-0.337), d17 must be 12.170; the model gives 12.172. The printed 12.155 fits neither."
+  },
+  {
+   "id": "T3-d18-O2t",
+   "where": "Table 3; section 4.1",
+   "quantity": "d18_O2t",
+   "printed": 23.687,
+   "tol": 0.003,
+   "run": "final",
+   "tuned": true,
+   "note": "Tuned through the leaf-water enrichment; 4.4 permil gives 23.689 (tolerance widened to the 0.1 permil step of that enrichment's printed value)."
+  },
+  {
+   "id": "T3-D17-O2t",
+   "where": "Table 3; section 4.1",
+   "quantity": "D17_O2t",
+   "printed": -0.337,
+   "tol": 0.0015,
+   "run": "final",
+   "note": "Model -0.3357 at global theta 0.5189 (the text states 0.5182, which gives -0.353)."
+  },
+  {
+   "id": "T3-d17-CO2s",
+   "where": "Table 3; section 4.1",
+   "quantity": "d17_CO2s",
+   "printed": 25.6,
+   "tol": 0.05,
+   "run": "final"
+  },
+  {
+   "id": "T3-d18-CO2s",
+   "where": "Table 3; section 4.1",
+   "quantity": "d18_CO2s",
+   "printed": 45.6,
+   "tol": 0.05,
+   "run": "final"
+  },
+  {
+   "id": "T3-D17-CO2s",
+   "where": "Table 3",
+   "quantity": "D17_CO2s",
+   "printed": 1.54,
+   "tol": 0.005,
+   "run": "final",
+   "tuned": true
+  },
+  {
+   "id": "S41-D17-CO2s",
+   "where": "section 4.1 text",
+   "quantity": "D17_CO2s",
+   "printed": 1.534,
+   "tol": 0.001,
+   "run": "near_final",
+   "note": "The text's value comes from the near-final script's 5 permil leaf water (1.5349, cut to 1.534 rather than rounded); Table 3's 1.54 from 4.4 permil."
+  },
+  {
+   "id": "T3-d17-CO2t",
+   "where": "Table 3; section 4.1",
+   "quantity": "d17_CO2t",
+   "printed": 22.5,
+   "tol": 0.05,
+   "run": "final"
+  },
+  {
+   "id": "T3-d18-CO2t",
+   "where": "Table 3; section 4.1",
+   "quantity": "d18_CO2t",
+   "printed": 42.5,
+   "tol": 0.05,
+   "run": "final"
+  },
+  {
+   "id": "T3-D17-CO2t",
+   "where": "Table 3",
+   "quantity": "D17_CO2t",
+   "printed": 0.05,
+   "tol": 0.005,
+   "run": "final"
+  },
+  {
+   "id": "S41-D17-CO2t",
+   "where": "section 4.1 text",
+   "quantity": "D17_CO2t",
+   "printed": 0.04,
+   "tol": 0.005,
+   "run": "near_final"
+  },
+  {
+   "id": "T3-d17-O3",
+   "where": "Table 3; section 4.1",
+   "quantity": "d17_O3s",
+   "printed": 75,
+   "tol": 0.5,
+   "run": "final"
+  },
+  {
+   "id": "T3-d18-O3",
+   "where": "Table 3; section 4.1",
+   "quantity": "d18_O3s",
+   "printed": 87,
+   "tol": 0.5,
+   "run": "final"
+  },
+  {
+   "id": "T3-D17-O3",
+   "where": "Table 3; section 4.1",
+   "quantity": "D17_O3s",
+   "printed": 29,
+   "tol": 0.5,
+   "run": "final",
+   "tuned": true
+  },
+  {
+   "id": "T3-xO2",
+   "where": "Table 3; section 4.1",
+   "quantity": "xO2",
+   "printed": 0.21,
+   "tol": 0.005,
+   "run": "final",
+   "tuned": true
+  },
+  {
+   "id": "T3-xCO2t",
+   "where": "Table 3",
+   "quantity": "xCO2t",
+   "printed": 0.00027,
+   "tol": 5e-06,
+   "run": "final"
+  },
+  {
+   "id": "T3-xCO2s",
+   "where": "Table 3",
+   "quantity": "xCO2s",
+   "printed": 0.00027,
+   "tol": 5e-06,
+   "run": "final"
+  },
+  {
+   "id": "T3-xO3",
+   "where": "Table 3; section 4.1",
+   "quantity": "xO3s",
+   "printed": 6.6e-06,
+   "tol": 5e-08,
+   "run": "final"
+  },
+  {
+   "id": "T3-flux",
+   "where": "Table 3",
+   "quantity": "xJ",
+   "printed": 7400000000000000.0,
+   "tol": 50000000000000.0,
+   "run": "final"
+  },
+  {
+   "id": "S41-flux",
+   "where": "section 4.1 text",
+   "quantity": "xJ",
+   "printed": 7360000000000000.0,
+   "tol": 10000000000000.0,
+   "run": "near_final",
+   "note": "The near-final script gives 7.367e15, cut to 7.36e15 rather than rounded; the final calibration gives 7.39e15 (Table 3: 7.4e15)."
+  },
+  {
+   "id": "S42-base",
+   "where": "section 4.2 text",
+   "quantity": "D17_O2t",
+   "printed": -0.339,
+   "tol": 0.0005,
+   "run": "fig6_script",
+   "note": "The near-final Figure 6 script's base case: theta 0.5189 with 5 permil leaf water."
+  },
+  {
+   "id": "S43-theta516",
+   "where": "section 4.3 text",
+   "quantity": "D17_O2t",
+   "printed": -0.41,
+   "tol": 0.0015,
+   "run": "near_final_theta_0.516"
+  },
+  {
+   "id": "S43-theta520",
+   "where": "section 4.3 text",
+   "quantity": "D17_O2t",
+   "printed": -0.312,
+   "tol": 0.0005,
+   "run": "near_final_theta_0.520"
+  },
+  {
+   "id": "S43-high",
+   "where": "section 4.3 text",
+   "quantity": "D17_O2t",
+   "printed": -0.167,
+   "tol": 0.0015,
+   "run": "near_final_theta_0.526",
+   "note": "Matches theta 0.526 (the script's terrestrial Mehler value), not Table 4's 0.525."
+  },
+  {
+   "id": "S43-low",
+   "where": "section 4.3 text",
+   "quantity": "D17_O2t",
+   "printed": -0.871,
+   "tol": 0.0005,
+   "run": "near_final_theta_0.497",
+   "note": "Matches theta 0.497 (the script's marine Mehler-like value), not Table 4's 0.496."
+  },
+  {
+   "id": "F7-0.496",
+   "where": "Figure 7 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.8834,
+   "tol": 0.003,
+   "run": "final_theta_0.496"
+  },
+  {
+   "id": "F7-0.509",
+   "where": "Figure 7 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.5723,
+   "tol": 0.003,
+   "run": "final_theta_0.509"
+  },
+  {
+   "id": "F7-0.516",
+   "where": "Figure 7 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.4048,
+   "tol": 0.003,
+   "run": "final_theta_0.516"
+  },
+  {
+   "id": "F7-0.520",
+   "where": "Figure 7 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.3091,
+   "tol": 0.003,
+   "run": "final_theta_0.520"
+  },
+  {
+   "id": "F7-0.525",
+   "where": "Figure 7 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.1895,
+   "tol": 0.003,
+   "run": "final_theta_0.525"
+  },
+  {
+   "id": "F6-RU-ft0",
+   "where": "Figure 6 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.3918,
+   "tol": 0.003,
+   "run": "final_theta_0.5182_ft_0"
+  },
+  {
+   "id": "F6-RU-ft1",
+   "where": "Figure 6 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.3265,
+   "tol": 0.003,
+   "run": "final_theta_0.5182_ft_1"
+  },
+  {
+   "id": "F6-HU-ft0",
+   "where": "Figure 6 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.5038,
+   "tol": 0.003,
+   "run": "final_theta_0.5142_ft_0"
+  },
+  {
+   "id": "F6-HU-ft1",
+   "where": "Figure 6 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.4113,
+   "tol": 0.003,
+   "run": "final_theta_0.5142_ft_1"
+  },
+  {
+   "id": "F8-RU-fCOX0",
+   "where": "Figure 8 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.4581,
+   "tol": 0.003,
+   "run": "final_theta_0.513",
+   "expect": "conflict",
+   "note": "Figure 8's lines do not follow from Table 4's end members: they imply 0.5138-0.5199 (Rice) and 0.5087-0.5148 (Hebrew), a span of 0.0061 rather than 0.007. Inputs not recoverable."
+  },
+  {
+   "id": "F8-RU-fCOX1",
+   "where": "Figure 8 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.3124,
+   "tol": 0.003,
+   "run": "near_final_theta_0.520",
+   "note": "Matches the near-final script's 5 permil leaf water (-0.3125), as the Results text does; the other three Figure 8 end points match no theta in Table 4."
+  },
+  {
+   "id": "F8-HU-fCOX0",
+   "where": "Figure 8 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.5796,
+   "tol": 0.003,
+   "run": "final_theta_0.509",
+   "expect": "conflict"
+  },
+  {
+   "id": "F8-HU-fCOX1",
+   "where": "Figure 8 (read off)",
+   "quantity": "D17_O2t",
+   "printed": -0.4339,
+   "tol": 0.003,
+   "run": "final_theta_0.516",
+   "expect": "conflict"
+  },
+  {
+   "id": "F9-RU-theta",
+   "where": "Figure 9 (read off)",
+   "quantity": "fig9_theta_RU",
+   "printed": "digitized",
+   "tol": 0.0001,
+   "run": "fig9_as_printed"
+  },
+  {
+   "id": "F9-HU-theta",
+   "where": "Figure 9 (read off)",
+   "quantity": "fig9_theta_HU",
+   "printed": "digitized",
+   "tol": 0.0001,
+   "run": "fig9_as_printed",
+   "expect": "conflict",
+   "note": "The Hebrew points sit 0.00024 lower in theta than the budget gives, at every Mehler-like fraction; not explained."
+  },
+  {
+   "id": "F9-D17-at-theta",
+   "where": "Figure 9 (read off)",
+   "quantity": "fig9_D17_at_printed_theta",
+   "printed": "digitized",
+   "tol": 0.001,
+   "run": "final",
+   "note": "The model's D17 at each of the twelve printed theta values."
+  },
+  {
+   "id": "S45-range",
+   "where": "section 4.5; abstract; conclusion",
+   "quantity": "fig9_crossings",
+   "printed": [
+    0.4,
+    0.5
+   ],
+   "tol": 0.0,
+   "run": "fig9_as_printed",
+   "expect": "conflict",
+   "note": "Fraction of marine GOP at which each frame meets its own air measurement, from the rebuilt model run with Figure 9's inputs (not from the printed points; see S45-printed-points): Rice 0.517, Hebrew 0.485; Rice lies just outside the stated 40-50 %."
+  },
+  {
+   "id": "S45-printed-points",
+   "where": "section 4.5; Figure 9",
+   "quantity": "fig9_printed_points_crossings",
+   "printed": [
+    0.4,
+    0.5
+   ],
+   "tol": 0.0,
+   "run": "digitized",
+   "expect": "conflict",
+   "note": "The same fractions read off Figure 9's printed points by straight lines between them: Hebrew 0.455; the printed Rice points do not reach Rice air (-0.441) by 0.5, the last printed point."
+  }
+ ]
+}

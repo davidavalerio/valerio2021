@@ -1,0 +1,20 @@
+[project]
+name = "valerio2021"
+version = "0.1.0"
+description = "Reproduction and update of the Valerio 2021 oxygen triple-isotope box model"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "matplotlib-label-lines",
+    "openpyxl",
+    "pytest",
+    "pillow>=13.0.0",
+    "scikit-image>=0.26.0",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+legacy-outputs/raw/
+.DS_Store
+.playwright-mcp/
+young2014/dolebox
+young2014/ydot_check
+young2014/run.log
+young2014/doleboxO1D*.dat
+young2014/dolerxnrates.dat
+young2014/doleboxcoO1D_IDL.f
+young2014/doleboxIDLinput.dat
+young2014/odes1.f
+Young2014origSS.png
+young2014/*.dSYM/
