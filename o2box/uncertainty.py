@@ -113,27 +113,30 @@ def _solve(args):
             for _ in range(6):  # to within 0.15 percentage points
                 mid = (lo + hi) / 2
                 gm = _value(d, frame, variant, chem, mid) - air
-                if not np.isfinite(gm):
-                    break
+                if not np.isfinite(gm):  # calibration fails inside the bracket
+                    res.update(cls="calibration fails at crossing", f=None)
+                    return res
                 if gm * glo <= 0:
                     hi = mid
                 else:
                     lo, glo = mid, gm
-            res.update(cls="met", f=(lo + hi) / 2)
+            f = (lo + hi) / 2
             if variant != "2021":  # the leaf water the calibration needed there
                 inp = Inputs(theta=d["theta"], eps=d["eps"], budget=d["budget"], dark_eps=variant)
                 try:
-                    res["leaf_water_permil"] = run_corrected(res["f"], frame, chem, inp,
+                    res["leaf_water_permil"] = run_corrected(f, frame, chem, inp,
                                                              flux_target=d["flux"])["leaf_water_permil"]
                 except CalibrationError:
-                    res["leaf_water_permil"] = None
+                    res.update(cls="calibration fails at crossing", f=None)
+                    return res
+            res.update(cls="met", f=f)
             return res
     finite = [x for x in g if np.isfinite(x)]
     res.update(cls="below throughout" if finite and max(finite) <= 0 else "above throughout", f=None)
     return res
 
 
-CLASSES = ("met", "below throughout", "above throughout")
+CLASSES = ("met", "below throughout", "above throughout", "calibration fails at crossing")
 
 
 def main(n=200, inputs="thesis", seed=2021):

@@ -67,8 +67,8 @@ def refine(step, frame, ctx, ys, target):
             for _ in range(6):
                 mid = (lo + hi) / 2
                 gm = _point((step, mid, frame, ctx)) - target
-                if not np.isfinite(gm):
-                    break
+                if not np.isfinite(gm):  # calibration fails inside the bracket
+                    raise RuntimeError(f"{step} {frame}: calibration fails at f={mid:.4f} inside the crossing")
                 if gm * glo <= 0:
                     hi = mid
                 else:

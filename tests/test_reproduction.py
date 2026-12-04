@@ -58,6 +58,15 @@ def check(item):
         hu = thesis.crossing(f, r["HU"]["D17"], -0.507)
         lo, hi = item["printed"]
         return max(0.0, lo - min(ru, hu), max(ru, hu) - hi)
+    if q == "fig9_printed_points_crossings":  # straight lines between the printed points
+        xs, out = [0, .1, .2, .3, .4, .5], []
+        for fr, air in (("RU", -0.441), ("HU", -0.507)):
+            ys = [p["D17"] for p in sorted(DIGI["fig9"][fr], key=lambda p: -p["theta"])]
+            out.append(thesis.crossing(xs, ys, air))
+        if None in out:
+            return float("inf")
+        lo, hi = item["printed"]
+        return max(0.0, lo - min(out), max(out) - hi)
     return abs(named_run(item["run"])[q] - item["printed"])
 
 

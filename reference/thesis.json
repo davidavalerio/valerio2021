@@ -399,7 +399,20 @@
    "tol": 0.0,
    "run": "fig9_as_printed",
    "expect": "conflict",
-   "note": "Fraction of marine GOP at which each frame meets its own air measurement. As printed: Rice 0.517, Hebrew 0.485; Rice lies just outside the stated 40-50 %."
+   "note": "Fraction of marine GOP at which each frame meets its own air measurement, from the rebuilt model run with Figure 9's inputs (not from the printed points; see S45-printed-points): Rice 0.517, Hebrew 0.485; Rice lies just outside the stated 40-50 %."
+  },
+  {
+   "id": "S45-printed-points",
+   "where": "section 4.5; Figure 9",
+   "quantity": "fig9_printed_points_crossings",
+   "printed": [
+    0.4,
+    0.5
+   ],
+   "tol": 0.0,
+   "run": "digitized",
+   "expect": "conflict",
+   "note": "The same fractions read off Figure 9's printed points by straight lines between them: Hebrew 0.455; the printed Rice points do not reach Rice air (-0.441) by 0.5, the last printed point."
   }
  ]
 }
