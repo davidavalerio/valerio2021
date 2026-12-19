@@ -18,4 +18,4 @@ Reproduction and update of the box model in David Valerio's 2021 Rice M.S. thesi
 
 - A change to the model keeps `uv run pytest` passing; a printed thesis value that starts or stops matching is updated in `reference/thesis.json` with its note, never by loosening a tolerance silently.
 - `legacy/` and `reference/thesis-figures/` are records: never edited.
-- The results page lives in the personal Drive at `5-Education/3-Rice/3-Research/`.
+- The results pages live in the personal Drive at `5-Education/3-Rice/3-Research/Model Revival/`, which has its own AGENTS.md.
